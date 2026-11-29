@@ -6,18 +6,22 @@
     <div class="cardBox">
         <h1 class="tituloPagina">Painel da Coordenação</h1>
 
+        <!-- Botões que funcionam como abas: no .cs, cada clique alterna qual Panel
+             fica visível (Monitores, Alunos ou Agendamentos) e troca a classe da aba ativa. -->
         <div class="abasCoord">
             <asp:Button ID="btnAbaMonitores" runat="server" Text="Monitores" CssClass="btnAbaAtiva" CausesValidation="false" OnClick="btnAbaMonitores_Click" />
             <asp:Button ID="btnAbaAlunos" runat="server" Text="Alunos" CssClass="btnAba" CausesValidation="false" OnClick="btnAbaAlunos_Click" />
             <asp:Button ID="btnAbaAgendamentos" runat="server" Text="Agendamentos" CssClass="btnAba" CausesValidation="false" OnClick="btnAbaAgendamentos_Click" />
         </div>
 
+        <!-- Label compartilhado para exibir mensagens de sucesso, erro ou validação do painel. -->
         <asp:Label ID="lblMensagem" runat="server" CssClass="msgFeedback" Visible="false"></asp:Label>
 
-        <!-- PARTE 1: MONITORES -->
+        <!-- PARTE 1: MONITORES — Agrupada em Panel para aparecer quando a aba Monitores está ativa. -->
         <asp:Panel ID="pnlMonitores" runat="server" Visible="true">
             <h2 class="tituloSecao">Monitores</h2>
 
+            <!-- Campos básicos do monitor, disciplina e período de atuação. -->
             <div class="formGrid">
                 <div class="campoGrupo">
                     <label for="txtRmMonitor">RM</label>
@@ -53,6 +57,8 @@
                     </asp:DropDownList>
                 </div>
 
+                <!-- CheckBoxList com AutoPostBack="true": ao marcar ou desmarcar um dia,
+                     o servidor atualiza e exibe apenas a linha de horário daquele dia. -->
                 <div class="campoGrupo" style="grid-column: 1 / -1;">
                     <label>Dias da semana da monitoria</label>
                     <asp:CheckBoxList ID="cblDiasMonitor" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="diasLista" AutoPostBack="true" OnSelectedIndexChanged="cblDiasMonitor_SelectedIndexChanged">
@@ -65,7 +71,9 @@
                     </asp:CheckBoxList>
                 </div>
 
-                <!-- Hora início e hora fim por dia selecionado (7h às 21h) -->
+                <!-- Painel interno de horários: começa oculto e só aparece quando há dia marcado.
+                     Cada div (divHorSegunda, divHorTerca...) é ligada/desligada no .cs conforme
+                     os checkboxes marcados, exibindo combos de hora de início e fim para aquele dia. -->
                 <asp:Panel ID="pnlHorariosPorDia" runat="server" Visible="false" CssClass="horarios-por-dia-box">
                     <span class="horariosDiaTitulo">Defina a hora de início e de fim para cada dia selecionado (7h às 21h)</span>
 
@@ -113,6 +121,7 @@
                 </asp:Panel>
             </div>
 
+            <!-- Botão para salvar o monitor e tabela com os monitores cadastrados + ação de excluir. -->
             <div class="area-botao">
                 <asp:Button ID="btnCadastrarMonitor" runat="server" Text="Cadastrar Monitor" CssClass="btnPrimario" CausesValidation="false" OnClick="btnCadastrarMonitor_Click" />
             </div>
@@ -133,7 +142,7 @@
             </asp:GridView>
         </asp:Panel>
 
-        <!-- PARTE 2: ALUNOS -->
+        <!-- PARTE 2: ALUNOS — Formulário de cadastro e lista de alunos com opção de excluir. -->
         <asp:Panel ID="pnlAlunos" runat="server" Visible="false">
             <h2 class="tituloSecao">Alunos</h2>
 
@@ -177,7 +186,7 @@
             </asp:GridView>
         </asp:Panel>
 
-        <!-- PARTE 3: AGENDAMENTOS -->
+        <!-- PARTE 3: AGENDAMENTOS — Tabela somente leitura com todos os agendamentos do sistema. -->
         <asp:Panel ID="pnlAgendamentos" runat="server" Visible="false">
             <h2 class="tituloSecao">Agendamentos</h2>
 

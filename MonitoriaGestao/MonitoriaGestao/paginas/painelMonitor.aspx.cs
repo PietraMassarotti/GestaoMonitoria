@@ -11,6 +11,8 @@ using System.Web.UI.WebControls;
 
 public partial class painelMonitor : System.Web.UI.Page
 {
+    // Garante que apenas um Monitor autenticado acesse a página e carrega
+    // as monitorias apenas na primeira vez que a tela abre (!IsPostBack).
     protected void Page_Load(object sender, EventArgs e)
     {
         if (Session["PerfilUsuario"] == null || Session["PerfilUsuario"].ToString() != "Monitor")
@@ -25,6 +27,9 @@ public partial class painelMonitor : System.Web.UI.Page
         }
     }
 
+    // Busca as monitorias do monitor logado (pelo RM na Session) unindo disciplinas
+    // e alunos, vincula ao GridView e percorre as linhas para exibir apenas os botões
+    // de ação permitidos conforme o status atual ("Agendada" ou "Em andamento").
     private void CarregarMonitorias()
     {
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
@@ -78,7 +83,9 @@ public partial class painelMonitor : System.Web.UI.Page
         }
     }
 
-    // Atualiza o status para "Em andamento" ou "Finalizada"
+    // Identifica qual botão da linha foi clicado pelo CommandName, define o novo
+    // status ("Em andamento", "Finalizada" ou "Cancelada"), atualiza o registro no
+    // banco filtrando pelo id_agendamento e RM do monitor, exibe feedback e recarrega a grade.
     protected void gvMonitorias_RowCommand(object sender, GridViewCommandEventArgs e)
     {
         int idAgendamento = Convert.ToInt32(e.CommandArgument);

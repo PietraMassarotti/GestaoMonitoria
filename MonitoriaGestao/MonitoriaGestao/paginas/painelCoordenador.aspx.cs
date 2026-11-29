@@ -7,6 +7,8 @@ using System.Web.UI.WebControls;
 
 public partial class painelCoordenador : System.Web.UI.Page
 {
+    // Garante que apenas um Coordenador autenticado acesse a tela e, no primeiro
+    // carregamento (!IsPostBack), preenche os combos, carrega as tabelas e abre a aba de Monitores.
     protected void Page_Load(object sender, EventArgs e)
     {
         if (Session["PerfilUsuario"] == null || Session["PerfilUsuario"].ToString() != "Coordenador")
@@ -27,6 +29,8 @@ public partial class painelCoordenador : System.Web.UI.Page
         }
     }
 
+    // Preenche todos os DropDownLists de hora início e hora fim (7h às 21h)
+    // usados na definição de horários por dia da semana.
     private void CarregarHorariosDropDowns()
     {
         DropDownList[] combos = new DropDownList[]
@@ -52,6 +56,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         }
     }
 
+    // Alterna os painéis e o estilo visual para exibir a aba de Monitores.
     private void AtivarAbaMonitores()
     {
         pnlMonitores.Visible = true;
@@ -64,6 +69,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         lblMensagem.Visible = false;
     }
 
+    // Alterna os painéis e o estilo visual para exibir a aba de Alunos.
     private void AtivarAbaAlunos()
     {
         pnlMonitores.Visible = false;
@@ -76,6 +82,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         lblMensagem.Visible = false;
     }
 
+    // Alterna os painéis e o estilo visual para exibir a aba de Agendamentos.
     private void AtivarAbaAgendamentos()
     {
         pnlMonitores.Visible = false;
@@ -88,30 +95,37 @@ public partial class painelCoordenador : System.Web.UI.Page
         lblMensagem.Visible = false;
     }
 
+    // Troca para a aba de Monitores e recarrega a lista atualizada.
     protected void btnAbaMonitores_Click(object sender, EventArgs e)
     {
         AtivarAbaMonitores();
         CarregarMonitores();
     }
 
+    // Troca para a aba de Alunos e recarrega a lista atualizada.
     protected void btnAbaAlunos_Click(object sender, EventArgs e)
     {
         AtivarAbaAlunos();
         CarregarAlunos();
     }
 
+    // Troca para a aba de Agendamentos e recarrega todos os registros.
     protected void btnAbaAgendamentos_Click(object sender, EventArgs e)
     {
         AtivarAbaAgendamentos();
         CarregarTodosAgendamentos();
     }
 
+    // Mantém a aba de Monitores ativa e atualiza quais linhas de horário aparecem
+    // ao marcar ou desmarcar dias no CheckBoxList.
     protected void cblDiasMonitor_SelectedIndexChanged(object sender, EventArgs e)
     {
         AtivarAbaMonitores();
         AtualizarCamposHorarioPorDia();
     }
 
+    // Verifica quais dias estão marcados em cblDiasMonitor, liga/desliga a div de
+    // horário de cada dia e mostra ou esconde o painel geral de horários.
     private void AtualizarCamposHorarioPorDia()
     {
         bool seg = false, ter = false, qua = false, qui = false, sex = false, sab = false;
@@ -141,6 +155,9 @@ public partial class painelCoordenador : System.Web.UI.Page
         pnlHorariosPorDia.Visible = (seg || ter || qua || qui || sex || sab);
     }
 
+    // Localiza os combos de início e fim do dia informado, valida se ambos foram
+    // escolhidos e se horaFim > horaInicio, devolvendo o texto formatado (ex: "8h às 12h")
+    // via parâmetro "out".
     private bool ObterIntervaloHorarioDoDia(string diaSemana, out string intervaloFormatado, out string erro)
     {
         intervaloFormatado = "";
@@ -202,6 +219,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         return true;
     }
 
+    // Reseta os campos de cadastro do monitor, desmarca os dias e esconde os horários.
     private void LimparCamposCadastroMonitor()
     {
         txtRmMonitor.Text = "";
@@ -232,6 +250,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         AtualizarCamposHorarioPorDia();
     }
 
+    // Carrega as disciplinas cadastradas no DropDownList de monitores.
     private void CarregarDisciplinas()
     {
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
@@ -250,6 +269,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         ddlDisciplinaMonitor.Items.Insert(0, new ListItem("Selecione...", "0"));
     }
 
+    // Busca os alunos em tb_alunos e preenche o GridView gvAlunos.
     private void CarregarAlunos()
     {
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
@@ -266,6 +286,8 @@ public partial class painelCoordenador : System.Web.UI.Page
         gvAlunos.DataBind();
     }
 
+    // Valida os campos obrigatórios, insere o novo aluno em tb_alunos, limpa os
+    // campos e atualiza a tabela da aba de Alunos.
     protected void btnCadastrarAluno_Click(object sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(txtRaAluno.Text) ||
@@ -302,6 +324,8 @@ public partial class painelCoordenador : System.Web.UI.Page
         MostrarMensagem("Aluno cadastrado com sucesso.");
     }
 
+    // Ao clicar em "Excluir" na linha de um aluno, remove primeiro os agendamentos
+    // vinculados àquele RA (para não violar chave estrangeira) e depois exclui o aluno.
     protected void gvAlunos_RowCommand(object sender, GridViewCommandEventArgs e)
     {
         if (e.CommandName == "ExcluirAluno")
@@ -328,6 +352,8 @@ public partial class painelCoordenador : System.Web.UI.Page
         }
     }
 
+    // Consulta monitores unindo com tb_disciplinas para exibir o nome da disciplina
+    // e o período na tabela gvMonitores.
     private void CarregarMonitores()
     {
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
@@ -348,6 +374,9 @@ public partial class painelCoordenador : System.Web.UI.Page
         gvMonitores.DataBind();
     }
 
+    // Valida dados, período e intervalos de cada dia selecionado, separa o valor do
+    // período ("Nome|DataInicio|DataFim"), grava o monitor em tb_monitores e cada dia/faixa
+    // em tb_disponibilidades.
     protected void btnCadastrarMonitor_Click(object sender, EventArgs e)
     {
         AtivarAbaMonitores();
@@ -432,6 +461,8 @@ public partial class painelCoordenador : System.Web.UI.Page
         MostrarMensagem("Monitor e disponibilidades cadastrados com sucesso.");
     }
 
+    // Exclui na ordem correta (agendamentos, disponibilidades e depois o monitor)
+    // para evitar erro de chave estrangeira no banco, e atualiza as listas.
     protected void gvMonitores_RowCommand(object sender, GridViewCommandEventArgs e)
     {
         if (e.CommandName == "ExcluirMonitor")
@@ -462,6 +493,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         }
     }
 
+    // Carrega todos os agendamentos do sistema unindo disciplina, monitor e aluno.
     private void CarregarTodosAgendamentos()
     {
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
@@ -491,6 +523,7 @@ public partial class painelCoordenador : System.Web.UI.Page
         gvTodosAgendamentos.DataBind();
     }
 
+    // Exibe o texto passado no Label de feedback lblMensagem.
     private void MostrarMensagem(string texto)
     {
         lblMensagem.Visible = true;
