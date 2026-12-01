@@ -24,7 +24,7 @@ public partial class login : System.Web.UI.Page
             return;
         }
 
-        // Garante que os validadores do ASP.NET (o e-mail e senha) passaram antes de prosseguir com a autenticação
+        // Garante que os validadores do ASP.NET (e-mail e senha) passaram antes de prosseguir com a autenticação
         if (!Page.IsValid)
         {
             return;
@@ -40,16 +40,17 @@ public partial class login : System.Web.UI.Page
         SqlConnection conn = new SqlConnection(strConexao);
         conn.Open();
 
-        // Autenticação de Aluno: busca em tb_alunos por email e senha usando parâmetros
-        // Se encontrar, guarda RA, nome e email na Session, fecha reader/conexão e leva para agendar.aspx.
+        // Autenticação de Aluno
         if (perfil == "Aluno")
         {
+            //busca em tb_alunos por email e senha usando parâmetros
             SqlCommand cmdAluno = new SqlCommand(
                 "SELECT ra, nome, email FROM tb_alunos WHERE email = @email AND senha = @senha", conn);
             cmdAluno.Parameters.AddWithValue("@email", email);
             cmdAluno.Parameters.AddWithValue("@senha", senha);
-
+            
             SqlDataReader drAluno = cmdAluno.ExecuteReader();
+            // Se encontrar, guarda RA, nome e email na Session, fecha reader/conexão e leva para agendar.aspx.
             if (drAluno.Read())
             {
                 Session["PerfilUsuario"] = "Aluno";
@@ -63,16 +64,17 @@ public partial class login : System.Web.UI.Page
             }
             drAluno.Close();
         }
-        // Autenticação de Monitor: faz a mesma verificação em tb_monitores, mas salva
-        // RM e a disciplina vinculada (IdDisciplinaMonitor) na Session antes de ir para painelMonitor.aspx.
+        // Autenticação de Monitor
         else if (perfil == "Monitor")
         {
+            //Faz a mesma verificação em tb_monitores
             SqlCommand cmdMonitor = new SqlCommand(
                 "SELECT rm, nome, email, id_disciplina FROM tb_monitores WHERE email = @email AND senha = @senha", conn);
             cmdMonitor.Parameters.AddWithValue("@email", email);
             cmdMonitor.Parameters.AddWithValue("@senha", senha);
 
             SqlDataReader drMonitor = cmdMonitor.ExecuteReader();
+            //Também salva RM e a disciplina vinculada (IdDisciplinaMonitor) na Session antes de ir para painelMonitor.aspx.
             if (drMonitor.Read())
             {
                 Session["PerfilUsuario"] = "Monitor";
@@ -87,16 +89,17 @@ public partial class login : System.Web.UI.Page
             }
             drMonitor.Close();
         }
-        // Autenticação de Coordenador: confere as credenciais em tb_coordenadores,
-        // registra IdCoordenador na Session e redireciona para painelCoordenador.aspx.
+        // Autenticação de Coordenador: 
         else if (perfil == "Coordenador")
         {
+            //confere as credenciais em tb_coordenadores
             SqlCommand cmdCoord = new SqlCommand(
                 "SELECT id_coordenador, nome, email FROM tb_coordenadores WHERE email = @email AND senha = @senha", conn);
             cmdCoord.Parameters.AddWithValue("@email", email);
             cmdCoord.Parameters.AddWithValue("@senha", senha);
-
             SqlDataReader drCoord = cmdCoord.ExecuteReader();
+
+            //Registra IdCoordenador na Session e redireciona para painelCoordenador.aspx.
             if (drCoord.Read())
             {
                 Session["PerfilUsuario"] = "Coordenador";

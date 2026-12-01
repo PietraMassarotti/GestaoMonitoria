@@ -7,6 +7,7 @@
     <div class="cardBox contaCard">
         <h1 class="tituloPagina">Minha conta</h1>
 
+         <!-- As labels são preenchidas com as informações do usuário no Backend -->
         <div class="formGrid">
             <div class="campoGrupo">
                 <label>Perfil</label>
@@ -32,18 +33,31 @@
 
         <hr class="divisorConta" />
 
+        <!-- Alterar senha -->
         <h2 class="subtitulo-conta">Alterar senha</h2>
 
         <div class="formGrid">
             <div class="campoGrupo">
+                <!-- Senha atual -->
                 <label for="txtSenhaAtual">Senha atual</label>
                 <asp:TextBox ID="txtSenhaAtual" runat="server" CssClass="inputClaro" TextMode="Password"></asp:TextBox>
+                 <!-- Serve para validar campos obrigatórios. Se o usuário deixar o campo vazio e clicar em um botão que valida, o erro é exibido e o envio é bloqueado. -->
+                 <!-- 
+                    ControlToValidate, define qual controle será verificado
+                    ErrorMessage, texto mostrado quando a verificação falha
+                -->
                 <asp:RequiredFieldValidator ID="rfvSenhaAtual" runat="server" ControlToValidate="txtSenhaAtual" ErrorMessage="Informe a senha atual." CssClass="azul" Display="Dynamic"></asp:RequiredFieldValidator>
             </div>
 
             <div class="campoGrupo">
+                <!-- Senha nova -->
                 <label for="txtNovaSenha">Nova senha</label>
                 <asp:TextBox ID="txtNovaSenha" runat="server" CssClass="inputClaro" TextMode="Password"></asp:TextBox>
+                 <!-- Serve para validar campos obrigatórios. Se o usuário deixar o campo vazio e clicar em um botão que valida, o erro é exibido e o envio é bloqueado. -->
+                <!-- 
+                    ControlToValidate, define qual controle será verificado
+                    ErrorMessage, texto mostrado quando a verificação falha
+                -->
                 <asp:RequiredFieldValidator ID="rfvNovaSenha" runat="server" ControlToValidate="txtNovaSenha" ErrorMessage="Informe a nova senha." CssClass="azul" Display="Dynamic"></asp:RequiredFieldValidator>
             </div>
         </div>
@@ -52,6 +66,7 @@
             <asp:Button ID="btnAlterarSenha" runat="server" Text="Salvar nova senha" CssClass="btnPrimario" OnClick="btnAlterarSenha_Click" />
         </div>
 
+        <!-- Exibe mensagem de sucesso ou de falha em alterar a senha -->
         <asp:Label ID="lblMensagem" runat="server" CssClass="msgFeedback" Visible="false"></asp:Label>
     </div>
 </asp:Content>

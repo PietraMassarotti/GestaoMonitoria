@@ -6,9 +6,11 @@
     <div class="cardBox confirmacaoCard">
         <h1 class="tituloPagina">Agendamento Confirmado</h1>
 
+         <!-- Mensagem de agendamento confirmado -->
         <asp:Label ID="lblConfirmacao" runat="server" CssClass="msgConfirmacao"></asp:Label>
 
         <div class="acoesConfirmacao">
+             <!-- NavigateUrl:  Ao clicar link leva para as páginas especificadas -->
             <asp:HyperLink ID="lnkMeusAgendamentos" runat="server" NavigateUrl="~/paginas/meusAgendamentos.aspx" CssClass="btnPrimario" Style="text-decoration: none;">
                 Ver meus agendamentos
             </asp:HyperLink>
