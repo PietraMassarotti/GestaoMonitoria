@@ -11,31 +11,31 @@ using System.Web.UI.WebControls;
 
 public partial class painelMonitor : System.Web.UI.Page
 {
-    // Garante que apenas um Monitor autenticado acesse a página e carrega
-    // as monitorias apenas na primeira vez que a tela abre (!IsPostBack).
     protected void Page_Load(object sender, EventArgs e)
     {
+        //Garante que apenas um Monitor autenticado acesse a página.
         if (Session["PerfilUsuario"] == null || Session["PerfilUsuario"].ToString() != "Monitor")
         {
+            //Se não é um monitor leva para a página de login
             Response.Redirect("~/paginas/login.aspx");
             return;
         }
 
+        //Carrega as monitorias apenas na primeira vez que a tela abre (!IsPostBack)
         if (!IsPostBack)
         {
             CarregarMonitorias();
         }
     }
 
-    // Busca as monitorias do monitor logado (pelo RM na Session) unindo disciplinas
-    // e alunos, vincula ao GridView e percorre as linhas para exibir apenas os botões
-    // de ação permitidos conforme o status atual ("Agendada" ou "Em andamento").
     private void CarregarMonitorias()
     {
+        //Conexão com  o banco de dados
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
         SqlConnection conn = new SqlConnection(strConexao);
         SqlCommand cmd = new SqlCommand();
         cmd.Connection = conn;
+        //Busca as monitorias do monitor logado (pelo RM na Session) unindo disciplinas e alunos, ordena as monitorias da data mais recente a mais antiga
         cmd.CommandText = @"
             SELECT
                 a.id_agendamento,
@@ -59,23 +59,29 @@ public partial class painelMonitor : System.Web.UI.Page
 
         conn.Close();
 
+        //Vincula ao GridView
         gvMonitorias.DataSource = dt;
         gvMonitorias.DataBind();
 
+        //Percorre as linhas para exibir apenas os botões de ação permitidos conforme o status atual ("Agendada" ou "Em andamento").
+        //Para cada monitoria encontrada realiza essa ação
         for (int i = 0; i < gvMonitorias.Rows.Count; i++)
         {
+            //Busca o status da monitoria
             string status = dt.Rows[i]["status"].ToString().Trim();
 
+            //Procura os botões específicos para cada linha retornada
             Button btnAndamento = (Button)gvMonitorias.Rows[i].FindControl("btnAndamento");
             Button btnFinalizada = (Button)gvMonitorias.Rows[i].FindControl("btnFinalizada");
             Button btnCancelar = (Button)gvMonitorias.Rows[i].FindControl("btnCancelar");
 
+            //Se status é igual a "Agendada", podemos dar andamento ou cancelar a monitoria
             if (status == "Agendada")
             {
                 btnAndamento.Visible = true;
                 btnCancelar.Visible = true;
             }
-            else if (status == "Em andamento")
+            else if (status == "Em andamento") //Se status é igual a "Em andamento", podemos finalizar ou cancelar a monitoria
             {
                 btnFinalizada.Visible = true;
                 btnCancelar.Visible = true;
@@ -83,14 +89,15 @@ public partial class painelMonitor : System.Web.UI.Page
         }
     }
 
-    // Identifica qual botão da linha foi clicado pelo CommandName, define o novo
-    // status ("Em andamento", "Finalizada" ou "Cancelada"), atualiza o registro no
-    // banco filtrando pelo id_agendamento e RM do monitor, exibe feedback e recarrega a grade.
+    //O evento Row_Command roda toda vez que qualquer botão de qualquer linha da grid view é clicado
     protected void gvMonitorias_RowCommand(object sender, GridViewCommandEventArgs e)
     {
+        //Dentro do CommandArgument está armazenado o id da monitoria, desse modo sabemos qual monitoria deve ter o status alterado
         int idAgendamento = Convert.ToInt32(e.CommandArgument);
         string novoStatus = "";
 
+        //Identifica qual botão da linha foi clicado pelo CommandName
+        //Define o novo status da monitoria
         if (e.CommandName == "MarcarAndamento")
         {
             novoStatus = "Em andamento";
@@ -108,10 +115,12 @@ public partial class painelMonitor : System.Web.UI.Page
             return;
         }
 
+        //Conexão com  o banco de dados
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
         SqlConnection conn = new SqlConnection(strConexao);
         SqlCommand cmd = new SqlCommand();
         cmd.Connection = conn;
+        // atualiza o registro no banco filtrando pelo id_agendamento e RM do monitor.
         cmd.CommandText = @"
             UPDATE tb_agendamentos
             SET status = @status
@@ -124,6 +133,7 @@ public partial class painelMonitor : System.Web.UI.Page
         cmd.ExecuteNonQuery();
         conn.Close();
 
+        //Exibe feedback e recarrega a grade
         lblMensagem.Visible = true;
         lblMensagem.Text = "Status atualizado para: " + novoStatus + ".";
         CarregarMonitorias();
