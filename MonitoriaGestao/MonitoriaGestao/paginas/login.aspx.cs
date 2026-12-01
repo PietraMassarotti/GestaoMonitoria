@@ -24,8 +24,7 @@ public partial class login : System.Web.UI.Page
             return;
         }
 
-        // Garante que os validadores do ASP.NET (como e-mail e senha) passaram
-        // antes de prosseguir com a autenticação
+        // Garante que os validadores do ASP.NET (o e-mail e senha) passaram antes de prosseguir com a autenticação
         if (!Page.IsValid)
         {
             return;
@@ -42,8 +41,7 @@ public partial class login : System.Web.UI.Page
         conn.Open();
 
         // Autenticação de Aluno: busca em tb_alunos por email e senha usando parâmetros
-        // Se encontrar, guarda RA, nome e
-        // email na Session, fecha reader/conexão e leva para agendar.aspx.
+        // Se encontrar, guarda RA, nome e email na Session, fecha reader/conexão e leva para agendar.aspx.
         if (perfil == "Aluno")
         {
             SqlCommand cmdAluno = new SqlCommand(

@@ -12,6 +12,8 @@
 
         <asp:Label ID="lblMensagem" runat="server" CssClass="azul" Visible="false"></asp:Label>
 
+         <!-- GridView que exibe os agendamentos -->
+         <!-- Columns e BoundField: Colunas vinculadas diretamente aos campos retornados pela consulta SQL. -->
         <asp:GridView ID="gvMural" runat="server" AutoGenerateColumns="false" CssClass="tabelaMural" EmptyDataText="Nenhuma monitoria agendada até o momento." EmptyDataRowStyle-CssClass="vazioMural">
             <columns>
                 <asp:BoundField DataField="data_agendamento" HeaderText="Data" DataFormatString="{0:dd/MM/yyyy}" />
