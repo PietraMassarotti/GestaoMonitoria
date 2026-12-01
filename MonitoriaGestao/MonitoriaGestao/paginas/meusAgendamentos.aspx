@@ -13,7 +13,6 @@
              id_agendamento como chave da linha e OnRowCommand centraliza os cliques dos botões. -->
         <asp:GridView ID="gvMeusAgendamentos" runat="server" AutoGenerateColumns="false" DataKeyNames="id_agendamento" CssClass="tabelaLista" EmptyDataText="Você ainda não possui monitorias agendadas." OnRowCommand="gvMeusAgendamentos_RowCommand">
             <Columns>
-                <!-- Colunas vinculadas aos campos retornados pela consulta SQL no .cs. -->
                 <asp:BoundField DataField="data_agendamento" HeaderText="Data" DataFormatString="{0:dd/MM/yyyy}" />
                 <asp:BoundField DataField="dia_semana" HeaderText="Dia" />
                 <asp:BoundField DataField="horario" HeaderText="Horário" />
@@ -21,8 +20,6 @@
                 <asp:BoundField DataField="nome_monitor" HeaderText="Monitor" />
                 <asp:BoundField DataField="status" HeaderText="Status" />
 
-                <!-- Coluna personalizada com botões por linha: cada botão envia o id_agendamento
-                     via CommandArgument e o tipo de ação via CommandName para o RowCommand. -->
                 <asp:TemplateField HeaderText="Ações">
                     <ItemTemplate>
                         <!-- Dispara AbrirEdicao no .cs para carregar os dados daquela linha no painel. -->
