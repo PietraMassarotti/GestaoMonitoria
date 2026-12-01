@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|d:\\fatec_projects\\web\\gestaomonitoria\\monitoriagestao\\monitoriagestao\\paginas\\painelmonitor.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|solutionrelative:monitoriagestao\\paginas\\painelmonitor.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|d:\\fatec_projects\\web\\gestaomonitoria\\monitoriagestao\\monitoriagestao\\paginas\\agendar.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|solutionrelative:monitoriagestao\\paginas\\agendar.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|d:\\fatec_projects\\web\\gestaomonitoria\\monitoriagestao\\monitoriagestao\\paginas\\painelmonitor.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|solutionrelative:monitoriagestao\\paginas\\painelmonitor.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|d:\\fatec_projects\\web\\gestaomonitoria\\monitoriagestao\\monitoriagestao\\paginas\\meusagendamentos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|solutionrelative:monitoriagestao\\paginas\\meusagendamentos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|d:\\fatec_projects\\web\\gestaomonitoria\\monitoriagestao\\monitoriagestao\\paginas\\meusagendamentos.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|solutionrelative:monitoriagestao\\paginas\\meusagendamentos.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|d:\\fatec_projects\\web\\gestaomonitoria\\monitoriagestao\\monitoriagestao\\paginas\\agendar.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{B58AF932-F293-EF39-DB53-E6A1746525EC}|D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao|solutionrelative:monitoriagestao\\paginas\\agendar.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,33 +26,61 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "painelMonitor.aspx.cs",
-              "DocumentMoniker": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\painelMonitor.aspx.cs",
-              "RelativeDocumentMoniker": "MonitoriaGestao\\paginas\\painelMonitor.aspx.cs",
-              "ToolTip": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\painelMonitor.aspx.cs",
-              "RelativeToolTip": "MonitoriaGestao\\paginas\\painelMonitor.aspx.cs",
-              "ViewState": "AgIAAH0AAAAAAAAAAAAgwAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T00:24:00.457Z",
+              "DocumentIndex": 1,
+              "Title": "meusAgendamentos.aspx",
+              "DocumentMoniker": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\meusAgendamentos.aspx",
+              "RelativeDocumentMoniker": "MonitoriaGestao\\paginas\\meusAgendamentos.aspx",
+              "ToolTip": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\meusAgendamentos.aspx",
+              "RelativeToolTip": "MonitoriaGestao\\paginas\\meusAgendamentos.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-12-01T21:05:17.985Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "painelMonitor.aspx",
-              "DocumentMoniker": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\painelMonitor.aspx",
-              "RelativeDocumentMoniker": "MonitoriaGestao\\paginas\\painelMonitor.aspx",
-              "ToolTip": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\painelMonitor.aspx",
-              "RelativeToolTip": "MonitoriaGestao\\paginas\\painelMonitor.aspx",
+              "DocumentIndex": 2,
+              "Title": "meusAgendamentos.aspx.cs",
+              "DocumentMoniker": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\meusAgendamentos.aspx.cs",
+              "RelativeDocumentMoniker": "MonitoriaGestao\\paginas\\meusAgendamentos.aspx.cs",
+              "ToolTip": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\meusAgendamentos.aspx.cs",
+              "RelativeToolTip": "MonitoriaGestao\\paginas\\meusAgendamentos.aspx.cs",
+              "ViewState": "AgIAANgAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T21:05:25.327Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "agendar.aspx",
+              "DocumentMoniker": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\agendar.aspx",
+              "RelativeDocumentMoniker": "MonitoriaGestao\\paginas\\agendar.aspx",
+              "ToolTip": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\agendar.aspx",
+              "RelativeToolTip": "MonitoriaGestao\\paginas\\agendar.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-29T00:23:59.629Z",
+              "WhenOpened": "2026-12-01T21:05:20.196Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "agendar.aspx.cs",
+              "DocumentMoniker": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\agendar.aspx.cs",
+              "RelativeDocumentMoniker": "MonitoriaGestao\\paginas\\agendar.aspx.cs",
+              "ToolTip": "D:\\Fatec_projects\\Web\\GestaoMonitoria\\MonitoriaGestao\\MonitoriaGestao\\paginas\\agendar.aspx.cs",
+              "RelativeToolTip": "MonitoriaGestao\\paginas\\agendar.aspx.cs",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAswKMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T21:05:22.853Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

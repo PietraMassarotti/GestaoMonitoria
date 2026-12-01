@@ -2,21 +2,33 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
 </asp:Content>
+
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="Server">
+    <!-- Card principal que agrupa título, tabela, painel de edição e mensagem. -->
     <div class="cardBox">
         <h1 class="tituloPagina">Meus agendamentos</h1>
 
+        <!-- GridView que lista as monitorias do aluno logado. AutoGenerateColumns="false"
+             permite escolher exatamente quais colunas aparecem; DataKeyNames guarda
+             id_agendamento como chave da linha e OnRowCommand centraliza os cliques dos botões. -->
         <asp:GridView ID="gvMeusAgendamentos" runat="server" AutoGenerateColumns="false" DataKeyNames="id_agendamento" CssClass="tabelaLista" EmptyDataText="Você ainda não possui monitorias agendadas." OnRowCommand="gvMeusAgendamentos_RowCommand">
             <Columns>
+                <!-- Colunas vinculadas aos campos retornados pela consulta SQL no .cs. -->
                 <asp:BoundField DataField="data_agendamento" HeaderText="Data" DataFormatString="{0:dd/MM/yyyy}" />
                 <asp:BoundField DataField="dia_semana" HeaderText="Dia" />
                 <asp:BoundField DataField="horario" HeaderText="Horário" />
                 <asp:BoundField DataField="nome_disciplina" HeaderText="Disciplina" />
                 <asp:BoundField DataField="nome_monitor" HeaderText="Monitor" />
                 <asp:BoundField DataField="status" HeaderText="Status" />
+
+                <!-- Coluna personalizada com botões por linha: cada botão envia o id_agendamento
+                     via CommandArgument e o tipo de ação via CommandName para o RowCommand. -->
                 <asp:TemplateField HeaderText="Ações">
                     <ItemTemplate>
+                        <!-- Dispara AbrirEdicao no .cs para carregar os dados daquela linha no painel. -->
                         <asp:Button ID="btnEditar" runat="server" Text="Editar" CommandName="EditarAgendamento" CommandArgument='<%# Eval("id_agendamento") %>' CssClass="btnEditar" CausesValidation="false" />
+                        <!-- OnClientClick abre uma confirmação no navegador antes do postback; se o aluno
+                             confirmar, o .cs executa ExcluirAgendamento e remove do banco. -->
                         <asp:Button ID="btnExcluir" runat="server" Text="Cancelar" CommandName="ExcluirAgendamento" CommandArgument='<%# Eval("id_agendamento") %>' CssClass="btnExcluir" CausesValidation="false" OnClientClick="return confirm('Deseja realmente cancelar este agendamento?');" />
                     </ItemTemplate>
                 </asp:TemplateField>
@@ -61,6 +73,8 @@
             </div>
         </asp:Panel>
 
+        <!-- Label de feedback da página: começa oculto e é exibido pelo .cs após cancelar,
+             editar, validar campos ou encontrar horário ocupado. -->
         <asp:Label ID="lblMensagem" runat="server" CssClass="msgFeedback" Visible="false"></asp:Label>
     </div>
 </asp:Content>

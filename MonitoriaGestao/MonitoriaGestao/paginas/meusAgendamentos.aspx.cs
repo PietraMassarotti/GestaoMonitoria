@@ -11,14 +11,19 @@ public partial class meusAgendamentos : System.Web.UI.Page
     // apenas na primeira vez que a página abre.
     protected void Page_Load(object sender, EventArgs e)
     {
+        // Bloqueia o acesso se não houver perfil na Session ou se não for "Aluno".
         if (Session["PerfilUsuario"] == null || Session["PerfilUsuario"].ToString() != "Aluno")
         {
+            // Redireciona para a tela de login.
             Response.Redirect("~/paginas/login.aspx");
+            // Encerra o Page_Load após redirecionar.
             return;
         }
 
+        // Executa apenas na carga inicial da página (não em postbacks de botões ou combos).
         if (!IsPostBack)
         {
+            // Carrega a grade com os agendamentos do aluno logado.
             CarregarMeusAgendamentos();
         }
     }
@@ -27,20 +32,33 @@ public partial class meusAgendamentos : System.Web.UI.Page
     // para exibir nomes legíveis no GridView.
     private void CarregarMeusAgendamentos()
     {
+        // Lê a string de conexão do Web.config.
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
+        // Cria a conexão com o SQL Server.
         SqlConnection conn = new SqlConnection(strConexao);
+        // Instancia o comando SQL.
         SqlCommand cmd = new SqlCommand();
+        // Vincula o comando à conexão.
         cmd.Connection = conn;
+        // Consulta os agendamentos do aluno juntando disciplina e monitor, ordenando pelos mais recentes.
         cmd.CommandText = "SELECT a.id_agendamento, a.data_agendamento, a.dia_semana, a.horario, a.status, d.nome_disciplina, m.nome AS nome_monitor FROM tb_agendamentos a INNER JOIN tb_disciplinas d ON a.id_disciplina = d.id_disciplina INNER JOIN tb_monitores m ON a.rm = m.rm WHERE a.ra = @ra ORDER BY a.data_agendamento DESC, a.id_agendamento DESC;";
+        // Passa o RA do aluno salvo na Session como parâmetro seguro.
         cmd.Parameters.AddWithValue("@ra", Session["RA"].ToString());
 
+        // Abre a conexão com o banco.
         conn.Open();
+        // Cria o adaptador para executar o SELECT e preencher uma tabela em memória.
         SqlDataAdapter da = new SqlDataAdapter(cmd);
+        // Cria o DataTable que receberá os registros.
         DataTable dt = new DataTable();
+        // Executa a consulta e preenche o DataTable.
         da.Fill(dt);
+        // Fecha a conexão com o banco.
         conn.Close();
 
+        // Define o DataTable como fonte de dados do GridView.
         gvMeusAgendamentos.DataSource = dt;
+        // Renderiza as linhas na grade da página.
         gvMeusAgendamentos.DataBind();
     }
 
@@ -48,14 +66,19 @@ public partial class meusAgendamentos : System.Web.UI.Page
     // e pega o id_agendamento guardado no CommandArgument.
     protected void gvMeusAgendamentos_RowCommand(object sender, GridViewCommandEventArgs e)
     {
+        // Converte o CommandArgument da linha clicada para o ID numérico do agendamento.
         int idAgendamento = Convert.ToInt32(e.CommandArgument);
 
+        // Verifica se o comando disparado é o de cancelar/excluir.
         if (e.CommandName == "ExcluirAgendamento")
         {
+            // Chama o método que remove o agendamento do banco.
             ExcluirAgendamento(idAgendamento);
         }
+        // Verifica se o comando disparado é o de editar.
         else if (e.CommandName == "EditarAgendamento")
         {
+            // Abre o painel de edição carregando os dados do agendamento.
             AbrirEdicao(idAgendamento);
         }
     }
@@ -64,79 +87,123 @@ public partial class meusAgendamentos : System.Web.UI.Page
     // fecha o painel de edição se estiver aberto e atualiza a lista.
     private void ExcluirAgendamento(int idAgendamento)
     {
+        // Obtém a connection string do Web.config.
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
+        // Cria a conexão com o SQL Server.
         SqlConnection conn = new SqlConnection(strConexao);
+        // Prepara o DELETE garantindo que o registro pertence ao aluno logado (@ra).
         SqlCommand cmd = new SqlCommand("DELETE FROM tb_agendamentos WHERE id_agendamento = @id AND ra = @ra", conn);
+        // Define o parâmetro do ID do agendamento.
         cmd.Parameters.AddWithValue("@id", idAgendamento);
+        // Define o parâmetro do RA do aluno logado.
         cmd.Parameters.AddWithValue("@ra", Session["RA"].ToString());
 
+        // Abre a conexão.
         conn.Open();
+        // Executa o DELETE no banco.
         cmd.ExecuteNonQuery();
+        // Fecha a conexão.
         conn.Close();
 
+        // Esconde o painel de edição caso estivesse aberto.
         pnlEdicao.Visible = false;
+        // Torna visível a mensagem de feedback.
         lblMensagem.Visible = true;
+        // Informa que o cancelamento foi concluído.
         lblMensagem.Text = "Agendamento cancelado com sucesso.";
+        // Recarrega o GridView para refletir a remoção.
         CarregarMeusAgendamentos();
     }
 
     // Carrega todas as disciplinas no combo de edição.
     private void CarregarDisciplinasEdicao()
     {
+        // Lê a connection string do Web.config.
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
+        // Cria a conexão com o SQL Server.
         SqlConnection conn = new SqlConnection(strConexao);
+        // Busca todas as disciplinas ordenadas por nome.
         SqlCommand cmd = new SqlCommand("SELECT id_disciplina, nome_disciplina FROM tb_disciplinas ORDER BY nome_disciplina", conn);
 
+        // Abre a conexão.
         conn.Open();
+        // Executa a leitura das disciplinas.
         SqlDataReader dr = cmd.ExecuteReader();
+        // Associa o DataReader ao DropDownList de disciplina da edição.
         ddlEdicaoDisciplina.DataSource = dr;
+        // Nome da disciplina aparece para o usuário.
         ddlEdicaoDisciplina.DataTextField = "nome_disciplina";
+        // ID da disciplina fica salvo como Value.
         ddlEdicaoDisciplina.DataValueField = "id_disciplina";
+        // Preenche os itens no controle.
         ddlEdicaoDisciplina.DataBind();
+        // Fecha o DataReader.
         dr.Close();
+        // Fecha a conexão.
         conn.Close();
 
+        // Insere a opção inicial "Selecione..." com valor "0" no topo.
         ddlEdicaoDisciplina.Items.Insert(0, new ListItem("Selecione...", "0"));
     }
 
     // Carrega os monitores da disciplina escolhida no painel de edição.
     private void CarregarMonitoresEdicao()
     {
+        // Limpa os itens atuais do combo de monitores da edição.
         ddlEdicaoMonitor.Items.Clear();
+        // Recoloca a opção padrão "Selecione..." com valor "0".
         ddlEdicaoMonitor.Items.Insert(0, new ListItem("Selecione...", "0"));
 
+        // Se nenhuma disciplina válida foi escolhida, não consulta monitores.
         if (ddlEdicaoDisciplina.SelectedValue == "0")
         {
+            // Encerra o método.
             return;
         }
 
+        // Lê a connection string do Web.config.
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
+        // Cria a conexão com o banco.
         SqlConnection conn = new SqlConnection(strConexao);
+        // Filtra monitores vinculados à disciplina selecionada na edição.
         SqlCommand cmd = new SqlCommand("SELECT rm, nome FROM tb_monitores WHERE id_disciplina = @id_disciplina ORDER BY nome", conn);
+        // Passa o ID da disciplina selecionada como parâmetro.
         cmd.Parameters.AddWithValue("@id_disciplina", ddlEdicaoDisciplina.SelectedValue);
 
+        // Abre a conexão.
         conn.Open();
+        // Executa o SELECT e lê os monitores.
         SqlDataReader dr = cmd.ExecuteReader();
+        // Associa os resultados ao DropDownList de monitores da edição.
         ddlEdicaoMonitor.DataSource = dr;
+        // Nome do monitor aparece na lista.
         ddlEdicaoMonitor.DataTextField = "nome";
+        // RM do monitor fica guardado como Value.
         ddlEdicaoMonitor.DataValueField = "rm";
+        // Preenche os itens no controle.
         ddlEdicaoMonitor.DataBind();
+        // Fecha o DataReader.
         dr.Close();
+        // Fecha a conexão.
         conn.Close();
 
+        // Insere "Selecione..." ("0") na primeira posição.
         ddlEdicaoMonitor.Items.Insert(0, new ListItem("Selecione...", "0"));
     }
 
     // Ao mudar a disciplina na edição, atualiza os monitores e limpa os horários.
     protected void ddlEdicaoDisciplina_SelectedIndexChanged(object sender, EventArgs e)
     {
+        // Atualiza a lista de monitores conforme a nova disciplina escolhida.
         CarregarMonitoresEdicao();
+        // Reseta/atualiza os horários disponíveis para o novo estado do combo de monitor.
         CarregarHorariosDisponiveisEdicao();
     }
 
     // Ao mudar o monitor na edição, carrega os horários livres dele na semana.
     protected void ddlEdicaoMonitor_SelectedIndexChanged(object sender, EventArgs e)
     {
+        // Busca e exibe os horários disponíveis do monitor selecionado.
         CarregarHorariosDisponiveisEdicao();
     }
 
@@ -144,198 +211,23 @@ public partial class meusAgendamentos : System.Web.UI.Page
     // e abre o painel de edição na tela.
     private void AbrirEdicao(int idAgendamento)
     {
+        // Guarda temporariamente a disciplina atual do agendamento ("0" se não encontrar).
         string idDisciplinaAtual = "0";
+        // Guarda temporariamente o RM do monitor atual do agendamento ("0" se não encontrar).
         string rmAtual = "0";
 
+        // Lê a connection string do Web.config.
         string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
+        // Cria a conexão com o banco.
         SqlConnection conn = new SqlConnection(strConexao);
+        // Prepara a consulta para buscar o agendamento do aluno logado.
         SqlCommand cmd = new SqlCommand();
         cmd.Connection = conn;
         cmd.CommandText = "SELECT id_agendamento, id_disciplina, rm FROM tb_agendamentos WHERE id_agendamento = @id AND ra = @ra;";
+        // Parâmetro do ID do agendamento selecionado.
         cmd.Parameters.AddWithValue("@id", idAgendamento);
+        // Parâmetro do RA do aluno logado para garantir que edita apenas o próprio agendamento.
         cmd.Parameters.AddWithValue("@ra", Session["RA"].ToString());
 
-        conn.Open();
-        SqlDataReader dr = cmd.ExecuteReader();
-        if (dr.Read())
-        {
-            hfIdAgendamento.Value = dr["id_agendamento"].ToString();
-            idDisciplinaAtual = dr["id_disciplina"].ToString();
-            rmAtual = dr["rm"].ToString();
-        }
-        dr.Close();
-        conn.Close();
-
-        CarregarDisciplinasEdicao();
-        if (ddlEdicaoDisciplina.Items.FindByValue(idDisciplinaAtual) != null)
-        {
-            ddlEdicaoDisciplina.SelectedValue = idDisciplinaAtual;
-        }
-
-        CarregarMonitoresEdicao();
-        if (ddlEdicaoMonitor.Items.FindByValue(rmAtual) != null)
-        {
-            ddlEdicaoMonitor.SelectedValue = rmAtual;
-        }
-
-        CarregarHorariosDisponiveisEdicao();
-        pnlEdicao.Visible = true;
-        lblMensagem.Visible = false;
-    }
-
-    // Converte o nome do dia da semana em deslocamento de 0 (Segunda) a 6 (Domingo).
-    private int ObterIndiceDiaSemana(string diaSemana)
-    {
-        switch (diaSemana.Trim().ToLower())
-        {
-            case "segunda":
-            case "segunda-feira": return 0;
-            case "terça":
-            case "terca":
-            case "terça-feira":
-            case "terca-feira": return 1;
-            case "quarta":
-            case "quarta-feira": return 2;
-            case "quinta":
-            case "quinta-feira": return 3;
-            case "sexta":
-            case "sexta-feira": return 4;
-            case "sábado":
-            case "sabado": return 5;
-            case "domingo": return 6;
-            default: return 0;
-        }
-    }
-
-    // Calcula a data exata do dia da semana na semana de referência (começando na segunda).
-    private DateTime ObterDataNaSemanaAtual(string diaSemana)
-    {
-        DateTime hoje = DateTime.Today;
-        int diasDesdeSegunda = (hoje.DayOfWeek == DayOfWeek.Sunday)
-            ? -1
-            : ((int)hoje.DayOfWeek - (int)DayOfWeek.Monday);
-
-        DateTime segundaDaSemana = hoje.AddDays(-diasDesdeSegunda);
-        int offsetDia = ObterIndiceDiaSemana(diaSemana);
-
-        return segundaDaSemana.AddDays(offsetDia);
-    }
-
-    // Lista os dias, datas e horários da semana do monitor que não estão ocupados
-    // por outros agendamentos (ignorando o próprio agendamento que está sendo editado).
-    private void CarregarHorariosDisponiveisEdicao()
-    {
-        ddlNovaDisponibilidade.Items.Clear();
-        ddlNovaDisponibilidade.Items.Insert(0, new ListItem("Selecione...", "0"));
-
-        if (ddlEdicaoMonitor.SelectedValue == "0")
-        {
-            return;
-        }
-
-        string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
-        SqlConnection conn = new SqlConnection(strConexao);
-        conn.Open();
-
-        SqlCommand cmdDisp = new SqlCommand("SELECT dia_semana, horario FROM tb_disponibilidades WHERE rm = @rm ORDER BY id_disponibilidade", conn);
-        cmdDisp.Parameters.AddWithValue("@rm", ddlEdicaoMonitor.SelectedValue);
-
-        List<string[]> listaDisp = new List<string[]>();
-        SqlDataReader dr = cmdDisp.ExecuteReader();
-        while (dr.Read())
-        {
-            listaDisp.Add(new string[] { dr["dia_semana"].ToString(), dr["horario"].ToString() });
-        }
-        dr.Close();
-
-        foreach (string[] item in listaDisp)
-        {
-            string diaSemana = item[0];
-            string horario = item[1];
-            DateTime dataCalculada = ObterDataNaSemanaAtual(diaSemana).Date;
-
-            SqlCommand cmdOcupado = new SqlCommand();
-            cmdOcupado.Connection = conn;
-            cmdOcupado.CommandText = "SELECT COUNT(*) FROM tb_agendamentos WHERE rm = @rm AND data_agendamento = @data_agendamento AND horario = @horario AND id_agendamento <> @id_atual;";
-            cmdOcupado.Parameters.AddWithValue("@rm", ddlEdicaoMonitor.SelectedValue);
-            cmdOcupado.Parameters.AddWithValue("@data_agendamento", dataCalculada);
-            cmdOcupado.Parameters.AddWithValue("@horario", horario);
-            cmdOcupado.Parameters.AddWithValue("@id_atual", hfIdAgendamento.Value);
-
-            int jaAgendado = (int)cmdOcupado.ExecuteScalar();
-            if (jaAgendado == 0)
-            {
-                string texto = diaSemana + " - " + dataCalculada.ToString("dd/MM/yyyy") + " - " + horario;
-                string valor = diaSemana + "|" + dataCalculada.ToString("yyyy-MM-dd") + "|" + horario;
-                ddlNovaDisponibilidade.Items.Add(new ListItem(texto, valor));
-            }
-        }
-
-        conn.Close();
-    }
-
-    // Valida os campos escolhidos, confere se ninguém pegou o horário nesse meio tempo
-    // e atualiza o agendamento em tb_agendamentos.
-    protected void btnSalvarEdicao_Click(object sender, EventArgs e)
-    {
-        if (ddlEdicaoDisciplina.SelectedValue == "0" ||
-            ddlEdicaoMonitor.SelectedValue == "0" ||
-            ddlNovaDisponibilidade.SelectedValue == "0")
-        {
-            lblMensagem.Visible = true;
-            lblMensagem.Text = "Selecione disciplina, monitor e um dia/horário disponível.";
-            return;
-        }
-
-        string[] partes = ddlNovaDisponibilidade.SelectedValue.Split('|');
-        string novoDia = partes[0];
-        DateTime novaData = DateTime.Parse(partes[1]);
-        string novoHorario = partes[2];
-
-        string strConexao = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
-        SqlConnection conn = new SqlConnection(strConexao);
-        conn.Open();
-
-        SqlCommand cmdVerifica = new SqlCommand();
-        cmdVerifica.Connection = conn;
-        cmdVerifica.CommandText = "SELECT COUNT(*) FROM tb_agendamentos WHERE rm = @rm AND data_agendamento = @data_agendamento AND horario = @horario AND id_agendamento <> @id";
-        cmdVerifica.Parameters.AddWithValue("@rm", ddlEdicaoMonitor.SelectedValue);
-        cmdVerifica.Parameters.AddWithValue("@data_agendamento", novaData.Date);
-        cmdVerifica.Parameters.AddWithValue("@horario", novoHorario);
-        cmdVerifica.Parameters.AddWithValue("@id", hfIdAgendamento.Value);
-
-        int ocupados = (int)cmdVerifica.ExecuteScalar();
-        if (ocupados > 0)
-        {
-            conn.Close();
-            lblMensagem.Visible = true;
-            lblMensagem.Text = "Esse horário já está ocupado. Escolha outro.";
-            CarregarHorariosDisponiveisEdicao();
-            return;
-        }
-
-        SqlCommand cmdUpdate = new SqlCommand();
-        cmdUpdate.Connection = conn;
-        cmdUpdate.CommandText = "UPDATE tb_agendamentos SET id_disciplina = @id_disciplina, rm = @rm, dia_semana = @dia, data_agendamento = @data_agendamento, horario = @horario WHERE id_agendamento = @id AND ra = @ra";
-        cmdUpdate.Parameters.AddWithValue("@id_disciplina", ddlEdicaoDisciplina.SelectedValue);
-        cmdUpdate.Parameters.AddWithValue("@rm", ddlEdicaoMonitor.SelectedValue);
-        cmdUpdate.Parameters.AddWithValue("@dia", novoDia);
-        cmdUpdate.Parameters.AddWithValue("@data_agendamento", novaData.Date);
-        cmdUpdate.Parameters.AddWithValue("@horario", novoHorario);
-        cmdUpdate.Parameters.AddWithValue("@id", hfIdAgendamento.Value);
-        cmdUpdate.Parameters.AddWithValue("@ra", Session["RA"].ToString());
-        cmdUpdate.ExecuteNonQuery();
-        conn.Close();
-
-        pnlEdicao.Visible = false;
-        lblMensagem.Visible = true;
-        lblMensagem.Text = "Agendamento atualizado com sucesso.";
-        CarregarMeusAgendamentos();
-    }
-
-    // Esconde o painel de edição sem salvar alterações.
-    protected void btnCancelarEdicao_Click(object sender, EventArgs e)
-    {
-        pnlEdicao.Visible = false;
-    }
-}
+        // Abre a conexão.
+        conn
