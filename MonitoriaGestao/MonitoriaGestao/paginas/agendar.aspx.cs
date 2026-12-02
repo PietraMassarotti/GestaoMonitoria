@@ -91,6 +91,8 @@ public partial class agendar : System.Web.UI.Page
     }
 
     // Converte o nome do dia da semana para o padrão DayOfWeek do C# (0 = Domingo até 6 = Sábado).
+    // O QUE faz: transforma o texto que vem do banco (ex.: "Quinta-feira") em um número (4).
+    // PRA QUÊ / POR QUÊ: só dá para calcular distância entre dias;
     private int ObterIndiceDiaSemana(string diaSemana)
     {
         switch (diaSemana)
@@ -106,7 +108,14 @@ public partial class agendar : System.Web.UI.Page
         }
     }
 
-    // Calcula a próxima data válida a partir de hoje para o dia da semana informado, somando 7 dias caso o dia já tenha passado na semana atual.
+    // Calcula a próxima data válida a partir de hoje para o dia da semana informado.
+    // O QUE faz: descobre qual data exata do calendário corresponde ao próximo dia da semana em que o monitor atende.
+    // PRA QUÊ: a tabela tb_disponibilidades só guarda o nome do dia (ex.: "Quinta-feira"), não a data,
+    // e o método AddDays(...) exige um número inteiro dizendo quantos dias somar a partir de hoje.
+    // COMO (exemplo considerando hoje = Terça-feira, 01/12/2026 -> indiceHoje = 2):
+    // - Alvo "Quinta-feira" (indiceAlvo = 4): diferencaDias = 4 - 2 = 2 -> 01/12 + 2 dias = 03/12/2026 (ainda vai chegar nesta semana).
+    // - Alvo "Segunda-feira" (indiceAlvo = 1): diferencaDias = 1 - 2 = -1; como deu negativo (< 0), o dia já passou nesta semana,
+    //   então somamos + 7 -> diferencaDias vira 6 -> 01/12 + 6 dias = 07/12/2026 (joga para a próxima semana, nunca no passado).
     private DateTime ObterProximaDataDisponivel(string diaSemana)
     {
         DateTime hoje = DateTime.Today;
@@ -122,7 +131,6 @@ public partial class agendar : System.Web.UI.Page
         return hoje.AddDays(diferencaDias);
     }
 
-    // Busca os dias e horários fixos do monitor, calcula a data correspondente e exibe apenas os horários que ainda não foram agendados.
     private void CarregarHorariosDaSemana()
     {
         ResetarDisponibilidades();
@@ -158,9 +166,9 @@ public partial class agendar : System.Web.UI.Page
             SqlCommand cmdOcupado = new SqlCommand();
             cmdOcupado.Connection = conn;
             cmdOcupado.CommandText = @"
-                SELECT COUNT(*)
-                FROM tb_agendamentos
-                WHERE rm = @rm AND data_agendamento = @data AND horario = @horario";
+            SELECT COUNT(*)
+            FROM tb_agendamentos
+            WHERE rm = @rm AND data_agendamento = @data AND horario = @horario";
             cmdOcupado.Parameters.AddWithValue("@rm", ddlMonitor.SelectedValue);
             cmdOcupado.Parameters.AddWithValue("@data", dataCalculada.Date);
             cmdOcupado.Parameters.AddWithValue("@horario", horario);

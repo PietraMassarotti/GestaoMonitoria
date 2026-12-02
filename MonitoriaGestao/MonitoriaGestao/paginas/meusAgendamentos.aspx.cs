@@ -5,8 +5,6 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI.WebControls;
 
-// Code-behind da tela "Meus agendamentos", onde o aluno consulta,
-// edita ou cancela as monitorias marcadas.
 public partial class meusAgendamentos : System.Web.UI.Page
 {
     // Garante que apenas um aluno logado acesse a tela e carrega a tabela
